@@ -31,7 +31,30 @@ function resolvePrebuildUrl() {
     return null;
   }
   const version = pkg.version;
-  return `https://github.com/${match[1]}/releases/download/v${version}/bateleur-v${version}-${platformArch}.tar.gz`;
+  const ext = process.platform === 'win32' ? 'zip' : 'tar.gz';
+  return `https://github.com/${match[1]}/releases/download/v${version}/bateleur-v${version}-${platformArch}.${ext}`;
+}
+
+function extractPrebuildArchive(archivePath, destDir, isZip) {
+  if (!isZip) {
+    execFileSync('tar', ['-xzf', archivePath, '-C', destDir], { stdio: 'inherit' });
+    return;
+  }
+  if (process.platform === 'win32') {
+    const escapedSrc = archivePath.replace(/'/g, "''");
+    const escapedDest = destDir.replace(/'/g, "''");
+    execFileSync(
+      'powershell',
+      [
+        '-NoProfile',
+        '-Command',
+        `Expand-Archive -LiteralPath '${escapedSrc}' -DestinationPath '${escapedDest}' -Force`,
+      ],
+      { stdio: 'inherit' }
+    );
+    return;
+  }
+  execFileSync('unzip', ['-q', '-o', archivePath, '-d', destDir], { stdio: 'inherit' });
 }
 
 async function downloadAndExtractPrebuild(url) {
@@ -40,11 +63,15 @@ async function downloadAndExtractPrebuild(url) {
   if (!res.ok || !res.body) {
     throw new Error(`HTTP ${res.status} ${res.statusText}`);
   }
-  const tmpArchive = join(tmpdir(), `bateleur-${platformArch}-${Date.now()}.tar.gz`);
+  const isZip = url.split('?')[0].toLowerCase().endsWith('.zip');
+  const tmpArchive = join(
+    tmpdir(),
+    `bateleur-${platformArch}-${Date.now()}.${isZip ? 'zip' : 'tar.gz'}`
+  );
   try {
     await pipeline(Readable.fromWeb(res.body), createWriteStream(tmpArchive));
     mkdirSync(prebuildDir, { recursive: true });
-    execFileSync('tar', ['-xzf', tmpArchive, '-C', prebuildDir], { stdio: 'inherit' });
+    extractPrebuildArchive(tmpArchive, prebuildDir, isZip);
   } finally {
     rmSync(tmpArchive, { force: true });
   }
