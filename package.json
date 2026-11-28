@@ -55,11 +55,11 @@
   "author": "Anuj Anthwal",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/<YOUR_GITHUB_USERNAME>/torchjs.git"
+    "url": "git+https://github.com/Anujanthwal-dotcom/TorchJS.git"
   },
-  "homepage": "https://github.com/<YOUR_GITHUB_USERNAME>/torchjs#readme",
+  "homepage": "https://github.com/Anujanthwal-dotcom/TorchJS#readme",
   "bugs": {
-    "url": "https://github.com/<YOUR_GITHUB_USERNAME>/torchjs/issues"
+    "url": "https://github.com/Anujanthwal-dotcom/TorchJS/issues"
   },
   "publishConfig": {
     "access": "public"
