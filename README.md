@@ -1,56 +1,37 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="Bateleur logo" width="144" />
+
 # Bateleur
 
-PyTorch alternative for Node.js & TypeScript (`bateleur` on npm, named after the snake-eating eagle), backed directly by **LibTorch 2.5.1** via native C++ **N-API (`node-addon-api`)** bindings.
+**PyTorch for Node.js & TypeScript — powered directly by LibTorch 2.5.1 via native N-API bindings.**
+
+[![CI](https://github.com/Anujanthwal-dotcom/Bateleur/actions/workflows/ci.yml/badge.svg)](https://github.com/Anujanthwal-dotcom/Bateleur/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/bateleur?color=ee4c2c)](https://www.npmjs.com/package/bateleur)
+[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+_Named after the African [bateleur eagle](https://en.wikipedia.org/wiki/Bateleur) — a sharp-eyed predator of pythons and snakes._
+
+</div>
+
+---
 
 ## Install
 
 ```bash
+npm install bateleur
+# or
 pnpm add bateleur
 ```
 
-## Features
+Prebuilt native binaries (bundling `bateleur.node` and LibTorch runtime libraries — no Python or C++ compiler required) are downloaded automatically during install for:
 
-- **Tensors & Math**: `tensor`, `zeros`, `ones`, `randn`, `arange`, `linspace`, `eye`, `cat`, `stack`, `where`, broadcasting, `matmul`/`mm`/`bmm`/`dot`, reductions, trig/math ops, multi-axis `.index()` / `.indexPut_()`, `TypedArray` and nested array interop.
-- **Autograd**: `requiresGrad`, `.backward()`, `.grad`, `.detach()`, `.retainGrad()`, `torch.noGrad(...)`, `torch.enableGrad(...)`, and `torch.tidy(...)` scope cleanup.
-- **Neural Networks (`torch.nn` / `bateleur/nn`)**: Callable `Module` (`model(x)` & `model.forward(x)`), `Parameter`, `Sequential`, `ModuleList`, `Linear`, `Conv1d`/`Conv2d`/`Conv3d`, `MaxPool1d`/`2d`, `AvgPool1d`/`2d`, `AdaptiveAvgPool2d`, `AdaptiveMaxPool2d`, `Flatten`, `BatchNorm1d`/`2d`, `GroupNorm`, `RMSNorm`, `LayerNorm`, `Dropout`, `Embedding`, `LSTM`/`GRU`/`LSTMCell`/`GRUCell`, `MultiheadAttention`, `TransformerEncoderLayer`, `TransformerEncoder`, activations, losses (`MSELoss`, `CrossEntropyLoss`, `NLLLoss`, `BCEWithLogitsLoss`), `nn.init`, `nn.functional`, and `nn.utils` (`clipGradNorm_`, `clipGradValue_`).
-- **Optimizers & LR Schedulers (`torch.optim` / `bateleur/optim`)**: `SGD`, `Adam`, `AdamW`, `StepLR`, `MultiStepLR`, `ExponentialLR`, `CosineAnnealingLR`, `LinearLR`, `OneCycleLR`, and `ReduceLROnPlateau`.
-- **Linear Algebra & FFT**: `torch.linalg` (`svd`, `qr`, `eigh`, `cholesky`, `inv`, `pinv`, `solve`, `det`, `slogdet`, `norm`, `matrixRank`) and `torch.fft` (`fft`, `ifft`, `rfft`, `irfft`, `fft2`, `ifft2`, `rfft2`, `irfft2`) with `complex64`/`complex128`.
-- **Data Utilities (`torch.utils.data` / `bateleur/utils/data`)**: `Dataset`, `TensorDataset`, `Subset`, `randomSplit`, `DataLoader` (sync & async iteration).
-- **Serialization & TorchScript JIT**: `torch.save` / `torch.load` (LibTorch pickle `.pt` format) and `torch.jit.load` / `torch.jit.script` (`ScriptModule`).
+- **Linux** (`x64`)
+- **macOS** (`arm64`)
+- **Windows** (`x64`)
 
----
-
-## Prerequisites
-
-- **Node.js** >= 20
-- **pnpm** (recommended) or npm
-- **CMake** >= 3.18 & a **C++17** compiler (`g++` / `clang++` / MSVC)
-
----
-
-## Setup & Build
-
-```bash
-# 1. Install JS/TS dependencies
-pnpm install
-
-# 2. Download LibTorch 2.5.1 (CPU by default) into .libtorch/
-pnpm run setup:libtorch
-
-# 3. Build native C++ addon + TypeScript ESM/CJS/DTS bundles
-pnpm run build
-```
-
-### CUDA / Custom LibTorch Options
-
-- Use CUDA LibTorch:
-  ```bash
-  BATELEUR_DEVICE=cuda LIBTORCH_CUDA=cu124 pnpm run setup:libtorch
-  ```
-- Or point to an existing LibTorch installation:
-  ```bash
-  LIBTORCH_PATH=/path/to/libtorch pnpm run build:native
-  ```
+> **Using `pnpm` v10+?** Approve the install script if prompted (`pnpm approve-builds`) so the prebuilt binary is downloaded.
 
 ---
 
@@ -104,33 +85,68 @@ model.eval();
 console.log(torch.noGrad(() => model(x).argmax(1).toArray())); // [0, 1, 1, 0]
 ```
 
-Run the included examples:
+---
+
+## What's Included
+
+| Module                           | Highlights                                                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tensors & Autograd**           | `tensor`, `zeros`, `ones`, `randn`, `cat`, `stack`, `where`, broadcasting, `.index()` / `.indexPut_()`, `TypedArray` interop, `.backward()`, `torch.noGrad`, `tidy`       |
+| **`bateleur/nn`**                | Callable `Module`, `Linear`, `Conv1d`/`2d`/`3d`, pooling, `BatchNorm`/`GroupNorm`/`RMSNorm`/`LayerNorm`, `LSTM`/`GRU`, `MultiheadAttention`, `TransformerEncoder`, losses |
+| **`bateleur/optim`**             | `SGD`, `Adam`, `AdamW`, plus `StepLR`, `MultiStepLR`, `ExponentialLR`, `CosineAnnealingLR`, `LinearLR`, `OneCycleLR`, and `ReduceLROnPlateau`                             |
+| **`torch.linalg` & `torch.fft`** | `svd`, `qr`, `eigh`, `cholesky`, `inv`, `pinv`, `solve`, `det`, `norm`, `fft` / `ifft`, `rfft` / `irfft`, `fft2` / `rfft2` with `complex64`/`complex128`                  |
+| **`bateleur/utils/data`**        | `Dataset`, `TensorDataset`, `Subset`, `randomSplit`, and sync/async iterable `DataLoader`                                                                                 |
+| **Serialization & JIT**          | LibTorch pickle checkpoints (`torch.save` / `torch.load`) and TorchScript (`torch.jit.script` / `torch.jit.load`)                                                         |
+
+---
+
+## Coming from Python PyTorch
+
+1. **Method calls instead of operators**: Use `.add()`, `.mul()`, `.matmul()`, `.index(...)`, `torch.noGrad(() => ...)`, and `camelCase` names (`requiresGrad`, `zeroGrad`, `stateDict`, `loadStateDict`).
+2. **Explicit float dtypes**: In JS, `1.0 === 1`, so `torch.tensor([1, 2])` infers `int64` (unless `requiresGrad: true`). Pass `{ dtype: torch.float32 }` for whole-number float tensors.
+3. **Eager tensor cleanup**: Wrap tight training loops in `torch.tidy(() => ...)` or call `.dispose()` (or `using`) to release off-heap LibTorch memory immediately.
+
+---
+
+<details>
+<summary><strong>Building from Source, CUDA &amp; Development Scripts</strong></summary>
+
+### Prerequisites (Source Builds Only)
+
+- **Node.js** >= 20, **pnpm**, **CMake** >= 3.18, and a **C++17** compiler (`g++` / `clang++` / MSVC)
+
+### Build Commands
 
 ```bash
-pnpm run example             # 3-class MLP classifier
-pnpm run example:transformer # Mini GPT-style causal Transformer LM
+pnpm install
+pnpm run setup:libtorch # Downloads LibTorch 2.5.1 (or reuses LIBTORCH_PATH / Python torch)
+pnpm run build          # Builds native C++ addon + ESM/CJS/DTS bundles
 ```
 
+### CUDA / Custom LibTorch
+
+```bash
+BATELEUR_DEVICE=cuda LIBTORCH_CUDA=cu124 BATELEUR_BUILD_FROM_SOURCE=1 npm install bateleur
+# or point directly to an existing LibTorch install
+LIBTORCH_PATH=/path/to/libtorch pnpm run build:native
+```
+
+### Examples & Checks
+
+| Command                        | Description                                               |
+| ------------------------------ | --------------------------------------------------------- |
+| `pnpm run example`             | Run the 3-class MLP training example                      |
+| `pnpm run example:transformer` | Run the causal Transformer language-model example         |
+| `pnpm run stage:prebuild`      | Stage relocatable binary + runtime libs into `prebuilds/` |
+| `pnpm test`                    | Run Vitest unit & integration suite                       |
+| `pnpm run typecheck`           | Run `tsc --noEmit`                                        |
+| `pnpm run lint`                | Run ESLint across the repository                          |
+| `pnpm run format:check`        | Check formatting with Prettier                            |
+
+</details>
+
 ---
 
-## Differences vs. Python PyTorch
+## License
 
-1. **Method & `camelCase` naming**: JS/TS does not support operator overloading (`+`, `*`, `@`, `a[:, 1:4]`), so use `.add()`, `.mul()`, `.matmul()`, `.index(...)`, `torch.noGrad(() => ...)`, and `camelCase` names (`requiresGrad`, `zeroGrad`, `stateDict`, `loadStateDict`).
-2. **Whole-number float literals**: In JS, `1.0 === 1`. `torch.tensor([1, 2])` infers `int64` (unless `requiresGrad: true` is passed, which promotes to `float32`). Pass `{ dtype: torch.float32 }` explicitly for float tensors initialized with whole numbers.
-3. **Memory management**: Although `AdjustExternalMemory` notifies V8 of off-heap tensor sizes, wrapping tight training steps in `torch.tidy(() => ...)` or using `.dispose()` / `using` eagerly frees temporary tensors.
-
----
-
-## Scripts
-
-| Command                   | Description                                               |
-| ------------------------- | --------------------------------------------------------- |
-| `pnpm run setup:libtorch` | Resolve or download LibTorch into `.libtorch/`            |
-| `pnpm run build:native`   | Compile `build/Release/bateleur.node` via CMake           |
-| `pnpm run build:ts`       | Bundle ESM, CJS, and `.d.ts` files via `tsup`             |
-| `pnpm run build`          | Build both native addon and TypeScript package            |
-| `pnpm run stage:prebuild` | Stage relocatable binary + runtime libs into `prebuilds/` |
-| `pnpm test`               | Run Vitest unit & integration test suite                  |
-| `pnpm run typecheck`      | Run `tsc --noEmit`                                        |
-| `pnpm run lint`           | Run ESLint across the repository                          |
-| `pnpm run format:check`   | Check formatting with Prettier                            |
+[MIT](LICENSE) © Anuj Anthwal
