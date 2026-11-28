@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveLibTorchPath } from './setup-libtorch.mjs';
@@ -55,17 +56,13 @@ if (
   execFileSync('cmake', configureArgs, { cwd: ROOT, stdio: 'inherit' });
   execFileSync('cmake', ['--build', buildDir, '--parallel'], { cwd: ROOT, stdio: 'inherit' });
 } else {
-  const cmakeJsBin = join(
-    ROOT,
-    'node_modules',
-    '.bin',
-    process.platform === 'win32' ? 'cmake-js.cmd' : 'cmake-js'
-  );
-  const args = ['compile', `--CDCMAKE_PREFIX_PATH=${libtorchPath}`];
+  const req = createRequire(import.meta.url);
+  const cmakeJsEntry = join(dirname(req.resolve('cmake-js/package.json')), 'bin', 'cmake-js');
+  const args = [cmakeJsEntry, 'compile', `--CDCMAKE_PREFIX_PATH=${libtorchPath}`];
   if (isDebug) {
     args.push('--debug');
   }
-  execFileSync(cmakeJsBin, args, {
+  execFileSync(process.execPath, args, {
     cwd: ROOT,
     stdio: 'inherit',
     env: {

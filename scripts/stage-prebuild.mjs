@@ -28,7 +28,8 @@ rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outLibDir, { recursive: true });
 
 // Use cmake --install so INSTALL_RPATH ($ORIGIN:$ORIGIN/lib) strips build-machine absolute paths
-execFileSync('cmake', ['--install', buildDir, '--prefix', outDir], {
+const cmakeBuildDir = existsSync(join(buildDir, 'CMakeCache.txt')) ? buildDir : join(ROOT, 'build');
+execFileSync('cmake', ['--install', cmakeBuildDir, '--config', 'Release', '--prefix', outDir], {
   cwd: ROOT,
   stdio: 'inherit',
 });

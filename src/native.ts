@@ -44,13 +44,19 @@ function findNativeAddonPath(): string {
 
 function prependWin32DllPath(addonPath: string): void {
   if (process.platform !== 'win32') return;
-  const libDir = join(dirname(addonPath), 'lib');
-  if (existsSync(libDir)) {
-    const current = process.env.PATH ?? '';
-    if (!current.split(delimiter).includes(libDir)) {
-      process.env.PATH = current ? `${libDir}${delimiter}${current}` : libDir;
+  const candidates = [
+    join(dirname(addonPath), 'lib'),
+    resolve(dirname(addonPath), '..', '..', '.libtorch', 'libtorch', 'lib'),
+    ...(process.env.LIBTORCH_PATH ? [join(resolve(process.env.LIBTORCH_PATH), 'lib')] : []),
+  ];
+  const current = process.env.PATH ?? '';
+  const parts = current ? current.split(delimiter) : [];
+  for (const dir of candidates) {
+    if (existsSync(dir) && !parts.includes(dir)) {
+      parts.unshift(dir);
     }
   }
+  process.env.PATH = parts.join(delimiter);
 }
 
 let cachedAddon: NativeAddon | null = null;
