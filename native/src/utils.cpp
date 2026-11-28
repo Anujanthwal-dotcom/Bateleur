@@ -5,7 +5,7 @@
 #include <cstring>
 #include <stdexcept>
 
-namespace node_torch {
+namespace torchjs {
 
 torch::ScalarType ParseDtype(Napi::Env env, Napi::Value val) {
   if (!val.IsString()) {
@@ -502,4 +502,4 @@ at::Scalar JSNumberToScalar(Napi::Value val) {
   return at::Scalar(d);
 }
 
-}  // namespace node_torch
+}  // namespace torchjs

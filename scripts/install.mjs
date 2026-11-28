@@ -11,18 +11,18 @@ const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const platformArch = `${process.platform}-${process.arch}`;
 const prebuildDir = join(ROOT, 'prebuilds', platformArch);
 const candidates = [
-  join(ROOT, 'build', 'Release', 'node_torch.node'),
-  join(ROOT, 'build', 'Debug', 'node_torch.node'),
-  join(prebuildDir, 'node_torch.node'),
+  join(ROOT, 'build', 'Release', 'torchjs.node'),
+  join(ROOT, 'build', 'Debug', 'torchjs.node'),
+  join(prebuildDir, 'torchjs.node'),
 ];
 
-if (process.env.NODE_TORCH_SKIP_INSTALL === '1' || candidates.some((p) => existsSync(p))) {
+if (process.env.TORCHJS_SKIP_INSTALL === '1' || candidates.some((p) => existsSync(p))) {
   process.exit(0);
 }
 
 function resolvePrebuildUrl() {
-  if (process.env.NODE_TORCH_PREBUILD_URL) {
-    return process.env.NODE_TORCH_PREBUILD_URL;
+  if (process.env.TORCHJS_PREBUILD_URL) {
+    return process.env.TORCHJS_PREBUILD_URL;
   }
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   const repoUrl = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url || '';
@@ -31,16 +31,16 @@ function resolvePrebuildUrl() {
     return null;
   }
   const version = pkg.version;
-  return `https://github.com/${match[1]}/releases/download/v${version}/node-torch-v${version}-${platformArch}.tar.gz`;
+  return `https://github.com/${match[1]}/releases/download/v${version}/torchjs-v${version}-${platformArch}.tar.gz`;
 }
 
 async function downloadAndExtractPrebuild(url) {
-  console.log(`[node-torch] Downloading prebuild for ${platformArch} from ${url} ...`);
+  console.log(`[torchjs] Downloading prebuild for ${platformArch} from ${url} ...`);
   const res = await fetch(url, { redirect: 'follow' });
   if (!res.ok || !res.body) {
     throw new Error(`HTTP ${res.status} ${res.statusText}`);
   }
-  const tmpArchive = join(tmpdir(), `node-torch-${platformArch}-${Date.now()}.tar.gz`);
+  const tmpArchive = join(tmpdir(), `torchjs-${platformArch}-${Date.now()}.tar.gz`);
   try {
     await pipeline(Readable.fromWeb(res.body), createWriteStream(tmpArchive));
     mkdirSync(prebuildDir, { recursive: true });
@@ -48,15 +48,15 @@ async function downloadAndExtractPrebuild(url) {
   } finally {
     rmSync(tmpArchive, { force: true });
   }
-  if (!existsSync(join(prebuildDir, 'node_torch.node'))) {
-    throw new Error(`Extracted prebuild is missing node_torch.node in ${prebuildDir}`);
+  if (!existsSync(join(prebuildDir, 'torchjs.node'))) {
+    throw new Error(`Extracted prebuild is missing torchjs.node in ${prebuildDir}`);
   }
-  console.log(`[node-torch] Prebuild installed at ${prebuildDir}`);
+  console.log(`[torchjs] Prebuild installed at ${prebuildDir}`);
 }
 
 async function main() {
-  if (process.env.NODE_TORCH_BUILD_FROM_SOURCE === '1') {
-    console.log('[node-torch] Building native addon from source...');
+  if (process.env.TORCHJS_BUILD_FROM_SOURCE === '1') {
+    console.log('[torchjs] Building native addon from source...');
     execFileSync('node', [join(ROOT, 'scripts', 'setup-libtorch.mjs')], {
       cwd: ROOT,
       stdio: 'inherit',
@@ -75,18 +75,18 @@ async function main() {
       return;
     } catch (err) {
       console.warn(
-        `[node-torch] Prebuild download failed (${err instanceof Error ? err.message : String(err)}).`
+        `[torchjs] Prebuild download failed (${err instanceof Error ? err.message : String(err)}).`
       );
     }
   }
 
   console.log(
-    `[node-torch] No prebuilt binary installed for ${platformArch}. ` +
-      'Run "pnpm run setup:libtorch && pnpm run build" (or set NODE_TORCH_BUILD_FROM_SOURCE=1) to build locally.'
+    `[torchjs] No prebuilt binary installed for ${platformArch}. ` +
+      'Run "pnpm run setup:libtorch && pnpm run build" (or set TORCHJS_BUILD_FROM_SOURCE=1) to build locally.'
   );
 }
 
 main().catch((err) => {
-  console.error('[node-torch] install script error:', err);
+  console.error('[torchjs] install script error:', err);
   process.exit(1);
 });

@@ -5,7 +5,7 @@
 #include <optional>
 #include <vector>
 
-namespace node_torch {
+namespace torchjs {
 
 namespace {
 
@@ -351,4 +351,4 @@ void RegisterOpsNNExtra(Napi::Env env, Napi::Object exports) {
   reg("gruCell", GruCell);
 }
 
-}  // namespace node_torch
+}  // namespace torchjs

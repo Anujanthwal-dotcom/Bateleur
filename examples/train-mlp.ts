@@ -44,7 +44,7 @@ function main() {
   const criterion = new nn.CrossEntropyLoss();
   const optimizer = new optim.AdamW(model.parameters(), { lr: 0.03 });
 
-  console.log('Training ClassifierMLP with node-torch...');
+  console.log('Training ClassifierMLP with torchjs...');
   for (let epoch = 1; epoch <= 80; epoch++) {
     optimizer.zeroGrad();
     const logits = model(xTrain);
@@ -63,7 +63,7 @@ function main() {
     }
   }
 
-  const tmpDir = mkdtempSync(join(tmpdir(), 'node-torch-example-'));
+  const tmpDir = mkdtempSync(join(tmpdir(), 'torchjs-example-'));
   try {
     const ckpt = join(tmpDir, 'mlp.pt');
     torch.save(model.stateDict(), ckpt);

@@ -11,16 +11,16 @@ const buildDir = join(ROOT, 'build', 'Release');
 const outDir = join(ROOT, 'prebuilds', platformArch);
 const outLibDir = join(outDir, 'lib');
 
-if (!existsSync(join(buildDir, 'node_torch.node'))) {
+if (!existsSync(join(buildDir, 'torchjs.node'))) {
   console.error(
-    '[node-torch] Native addon not found at build/Release/node_torch.node. Run "pnpm run build:native" first.'
+    '[torchjs] Native addon not found at build/Release/torchjs.node. Run "pnpm run build:native" first.'
   );
   process.exit(1);
 }
 
 const libtorchPath = resolveLibTorchPath();
 if (!libtorchPath) {
-  console.error('[node-torch] LibTorch path could not be resolved.');
+  console.error('[torchjs] LibTorch path could not be resolved.');
   process.exit(1);
 }
 
@@ -67,5 +67,5 @@ writeFileSync(
 );
 
 console.log(
-  `[node-torch] Staged relocatable prebuild at ${outDir} (${copiedLibs.length} runtime libraries)`
+  `[torchjs] Staged relocatable prebuild at ${outDir} (${copiedLibs.length} runtime libraries)`
 );

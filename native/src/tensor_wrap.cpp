@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace node_torch {
+namespace torchjs {
 
 namespace {
 
@@ -495,4 +495,4 @@ Napi::Value TensorWrap::ClampInplace(const Napi::CallbackInfo& info) {
   });
 }
 
-}  // namespace node_torch
+}  // namespace torchjs

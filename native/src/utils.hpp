@@ -7,7 +7,7 @@
 #include <variant>
 #include <vector>
 
-namespace node_torch {
+namespace torchjs {
 
 struct AddonData {
   Napi::FunctionReference tensorConstructor;
@@ -55,4 +55,4 @@ std::vector<torch::indexing::TensorIndex> ParseTensorIndexList(Napi::Env env, Na
 
 at::Scalar JSNumberToScalar(Napi::Value val);
 
-}  // namespace node_torch
+}  // namespace torchjs

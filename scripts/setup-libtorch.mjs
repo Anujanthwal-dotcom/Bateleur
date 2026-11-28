@@ -10,7 +10,7 @@ const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const LIBTORCH_CACHE_DIR = join(ROOT, '.libtorch');
 const DEFAULT_LIBTORCH_DIR = join(LIBTORCH_CACHE_DIR, 'libtorch');
 const VERSION = process.env.LIBTORCH_VERSION || '2.5.1';
-const DEVICE_PREF = (process.env.NODE_TORCH_DEVICE || 'cpu').toLowerCase();
+const DEVICE_PREF = (process.env.TORCHJS_DEVICE || 'cpu').toLowerCase();
 const CUDA_TAG = process.env.LIBTORCH_CUDA || 'cu124';
 
 function hasTorchConfig(dir) {
@@ -92,7 +92,7 @@ function resolveDownloadSpec() {
 }
 
 async function downloadFile(url, destPath) {
-  console.log(`[node-torch] Downloading LibTorch from ${url} ...`);
+  console.log(`[torchjs] Downloading LibTorch from ${url} ...`);
   const res = await fetch(url, { redirect: 'follow' });
   if (!res.ok || !res.body) {
     throw new Error(`Failed to download LibTorch (${res.status} ${res.statusText}): ${url}`);
@@ -109,7 +109,7 @@ async function downloadFile(url, destPath) {
       if (pct >= lastLoggedPct + 10) {
         lastLoggedPct = pct;
         console.log(
-          `[node-torch] Download progress: ${pct}% (${(downloaded / 1048576).toFixed(1)} MB / ${(totalBytes / 1048576).toFixed(1)} MB)`
+          `[torchjs] Download progress: ${pct}% (${(downloaded / 1048576).toFixed(1)} MB / ${(totalBytes / 1048576).toFixed(1)} MB)`
         );
       }
     }
@@ -119,7 +119,7 @@ async function downloadFile(url, destPath) {
 }
 
 function extractZip(zipPath, targetDir) {
-  console.log(`[node-torch] Extracting ${zipPath} to ${targetDir} ...`);
+  console.log(`[torchjs] Extracting ${zipPath} to ${targetDir} ...`);
   if (hasCommand('unzip')) {
     execFileSync('unzip', ['-q', '-o', zipPath, '-d', targetDir], { stdio: 'inherit' });
     return;
@@ -164,7 +164,7 @@ export function resolveLibTorchPath() {
 async function main() {
   const existing = resolveLibTorchPath();
   if (existing) {
-    console.log(`[node-torch] Using existing LibTorch at: ${existing}`);
+    console.log(`[torchjs] Using existing LibTorch at: ${existing}`);
     return;
   }
 
@@ -198,13 +198,13 @@ async function main() {
       2
     )
   );
-  console.log(`[node-torch] LibTorch ready at: ${DEFAULT_LIBTORCH_DIR}`);
+  console.log(`[torchjs] LibTorch ready at: ${DEFAULT_LIBTORCH_DIR}`);
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   main().catch((err) => {
-    console.error('[node-torch] setup:libtorch failed:', err);
+    console.error('[torchjs] setup:libtorch failed:', err);
     process.exit(1);
   });
 }

@@ -114,7 +114,7 @@ describe('nn.Module, optim, and serialization', () => {
     const predsBefore = torch.noGrad(() => model(x).argmax(1).toArray());
     expect(predsBefore).toEqual([0, 0, 1, 1, 2, 2]);
 
-    const dir = mkdtempSync(join(tmpdir(), 'node-torch-test-'));
+    const dir = mkdtempSync(join(tmpdir(), 'torchjs-test-'));
     try {
       const ckptPath = join(dir, 'model.pt');
       torch.save(model.stateDict(), ckptPath);

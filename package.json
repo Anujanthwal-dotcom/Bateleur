@@ -1,5 +1,5 @@
 {
-  "name": "node-torch",
+  "name": "torchjs",
   "version": "0.1.0",
   "description": "PyTorch alternative for Node.js powered by LibTorch via N-API",
   "type": "module",
@@ -55,11 +55,11 @@
   "author": "Anuj Anthwal",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/<YOUR_GITHUB_USERNAME>/node-torch.git"
+    "url": "git+https://github.com/<YOUR_GITHUB_USERNAME>/torchjs.git"
   },
-  "homepage": "https://github.com/<YOUR_GITHUB_USERNAME>/node-torch#readme",
+  "homepage": "https://github.com/<YOUR_GITHUB_USERNAME>/torchjs#readme",
   "bugs": {
-    "url": "https://github.com/<YOUR_GITHUB_USERNAME>/node-torch/issues"
+    "url": "https://github.com/<YOUR_GITHUB_USERNAME>/torchjs/issues"
   },
   "publishConfig": {
     "access": "public"
