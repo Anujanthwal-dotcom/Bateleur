@@ -1,0 +1,83 @@
+{
+  "name": "node-torch",
+  "version": "0.1.0",
+  "description": "PyTorch alternative for Node.js powered by LibTorch via N-API",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./nn": {
+      "types": "./dist/nn/index.d.ts",
+      "import": "./dist/nn/index.mjs",
+      "require": "./dist/nn/index.cjs"
+    },
+    "./optim": {
+      "types": "./dist/optim/index.d.ts",
+      "import": "./dist/optim/index.mjs",
+      "require": "./dist/optim/index.cjs"
+    },
+    "./utils/data": {
+      "types": "./dist/utils/data/index.d.ts",
+      "import": "./dist/utils/data/index.mjs",
+      "require": "./dist/utils/data/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "native",
+    "scripts",
+    "CMakeLists.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "setup:libtorch": "node scripts/setup-libtorch.mjs",
+    "build:native": "node scripts/build-native.mjs",
+    "build:ts": "tsup",
+    "build": "pnpm run build:native && pnpm run build:ts",
+    "stage:prebuild": "pnpm run build && node scripts/stage-prebuild.mjs",
+    "install": "node scripts/install.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "example": "tsx examples/train-mlp.ts",
+    "example:transformer": "tsx examples/train-transformer-lm.ts"
+  },
+  "keywords": [
+    "pytorch",
+    "libtorch",
+    "deep-learning",
+    "machine-learning",
+    "tensor",
+    "autograd",
+    "neural-network",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "cmake-js": "^7.3.1",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0",
+    "vitest": "^2.1.8"
+  }
+}

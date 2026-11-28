@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.libtorch/
+prebuilds/
+*.node
+*.pt
+coverage/
+.DS_Store

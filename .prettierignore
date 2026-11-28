@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/
+.libtorch/
+prebuilds/
+pnpm-lock.yaml
