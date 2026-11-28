@@ -64,7 +64,7 @@ function main() {
   const preds = torch.noGrad(() => model(x).argmax(1).toArray());
   console.log('Predictions:', preds);
 
-  const dir = mkdtempSync(join(tmpdir(), 'torchjs-my-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'bateleur-my-test-'));
   try {
     const ckptPath = join(dir, 'xor.pt');
     torch.save(model.stateDict(), ckptPath);

@@ -17,9 +17,9 @@ function getLoaderRequire(): NodeRequire {
 
 function findNativeAddonPath(): string {
   const candidates = [
-    'build/Release/torchjs.node',
-    'build/Debug/torchjs.node',
-    `prebuilds/${process.platform}-${process.arch}/torchjs.node`,
+    'build/Release/bateleur.node',
+    'build/Debug/bateleur.node',
+    `prebuilds/${process.platform}-${process.arch}/bateleur.node`,
   ];
   let dir = getCurrentDir();
   for (let i = 0; i < 6; i++) {
@@ -37,7 +37,7 @@ function findNativeAddonPath(): string {
     dir = parent;
   }
   throw new Error(
-    'Unable to locate native addon torchjs.node (checked build/Release, build/Debug, and prebuilds/). ' +
+    'Unable to locate native addon bateleur.node (checked build/Release, build/Debug, and prebuilds/). ' +
       'Run "pnpm run setup:libtorch && pnpm run build:native" first.'
   );
 }

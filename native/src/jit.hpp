@@ -3,7 +3,7 @@
 #include <napi.h>
 #include <torch/script.h>
 
-namespace torchjs {
+namespace bateleur {
 
 class ScriptModuleWrap : public Napi::ObjectWrap<ScriptModuleWrap> {
  public:
@@ -26,4 +26,4 @@ class ScriptModuleWrap : public Napi::ObjectWrap<ScriptModuleWrap> {
 
 void RegisterJit(Napi::Env env, Napi::Object exports);
 
-}  // namespace torchjs
+}  // namespace bateleur

@@ -4,7 +4,7 @@
 #include <torch/torch.h>
 #include <cstdint>
 
-namespace torchjs {
+namespace bateleur {
 
 class TensorWrap : public Napi::ObjectWrap<TensorWrap> {
  public:
@@ -71,4 +71,4 @@ class TensorWrap : public Napi::ObjectWrap<TensorWrap> {
   Napi::Env env_;
 };
 
-}  // namespace torchjs
+}  // namespace bateleur

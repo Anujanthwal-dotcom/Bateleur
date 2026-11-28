@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace torchjs {
+namespace bateleur {
 
 namespace {
 
@@ -93,4 +93,4 @@ void RegisterSerialization(Napi::Env env, Napi::Object exports) {
   exports.Set("load", Napi::Function::New(env, Load, "load"));
 }
 
-}  // namespace torchjs
+}  // namespace bateleur

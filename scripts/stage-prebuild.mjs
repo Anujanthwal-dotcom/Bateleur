@@ -11,16 +11,16 @@ const buildDir = join(ROOT, 'build', 'Release');
 const outDir = join(ROOT, 'prebuilds', platformArch);
 const outLibDir = join(outDir, 'lib');
 
-if (!existsSync(join(buildDir, 'torchjs.node'))) {
+if (!existsSync(join(buildDir, 'bateleur.node'))) {
   console.error(
-    '[torchjs] Native addon not found at build/Release/torchjs.node. Run "pnpm run build:native" first.'
+    '[bateleur] Native addon not found at build/Release/bateleur.node. Run "pnpm run build:native" first.'
   );
   process.exit(1);
 }
 
 const libtorchPath = resolveLibTorchPath();
 if (!libtorchPath) {
-  console.error('[torchjs] LibTorch path could not be resolved.');
+  console.error('[bateleur] LibTorch path could not be resolved.');
   process.exit(1);
 }
 
@@ -67,5 +67,5 @@ writeFileSync(
 );
 
 console.log(
-  `[torchjs] Staged relocatable prebuild at ${outDir} (${copiedLibs.length} runtime libraries)`
+  `[bateleur] Staged relocatable prebuild at ${outDir} (${copiedLibs.length} runtime libraries)`
 );

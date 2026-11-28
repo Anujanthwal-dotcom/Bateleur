@@ -8,7 +8,7 @@
 #include "tensor_wrap.hpp"
 #include "utils.hpp"
 
-namespace torchjs {
+namespace bateleur {
 
 Napi::Object Init(Napi::Env env, Napi::Object exports) {
   auto* data = new AddonData();
@@ -28,6 +28,6 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
   return exports;
 }
 
-NODE_API_MODULE(torchjs, Init)
+NODE_API_MODULE(bateleur, Init)
 
-}  // namespace torchjs
+}  // namespace bateleur

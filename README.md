@@ -45,7 +45,7 @@ pnpm run build
 
 - Use CUDA LibTorch:
   ```bash
-  TORCHJS_DEVICE=cuda LIBTORCH_CUDA=cu124 pnpm run setup:libtorch
+  BATELEUR_DEVICE=cuda LIBTORCH_CUDA=cu124 pnpm run setup:libtorch
   ```
 - Or point to an existing LibTorch installation:
   ```bash
@@ -126,7 +126,7 @@ pnpm run example:transformer # Mini GPT-style causal Transformer LM
 | Command                   | Description                                               |
 | ------------------------- | --------------------------------------------------------- |
 | `pnpm run setup:libtorch` | Resolve or download LibTorch into `.libtorch/`            |
-| `pnpm run build:native`   | Compile `build/Release/torchjs.node` via CMake            |
+| `pnpm run build:native`   | Compile `build/Release/bateleur.node` via CMake           |
 | `pnpm run build:ts`       | Bundle ESM, CJS, and `.d.ts` files via `tsup`             |
 | `pnpm run build`          | Build both native addon and TypeScript package            |
 | `pnpm run stage:prebuild` | Stage relocatable binary + runtime libs into `prebuilds/` |

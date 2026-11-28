@@ -10,7 +10,7 @@ const libtorchPath = resolveLibTorchPath();
 
 if (!libtorchPath) {
   console.error(
-    '[torchjs] LibTorch not found. Run "pnpm run setup:libtorch" first or set LIBTORCH_PATH.'
+    '[bateleur] LibTorch not found. Run "pnpm run setup:libtorch" first or set LIBTORCH_PATH.'
   );
   process.exit(1);
 }
@@ -28,7 +28,7 @@ function hasCommand(cmd) {
   }
 }
 
-console.log(`[torchjs] Building native addon against LibTorch: ${libtorchPath}`);
+console.log(`[bateleur] Building native addon against LibTorch: ${libtorchPath}`);
 
 if (
   process.platform !== 'win32' &&

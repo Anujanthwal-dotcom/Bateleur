@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-namespace torchjs {
+namespace bateleur {
 
 namespace {
 
@@ -174,4 +174,4 @@ void RegisterJit(Napi::Env env, Napi::Object exports) {
   exports.Set("jitCreate", Napi::Function::New(env, JitCreate, "jitCreate"));
 }
 
-}  // namespace torchjs
+}  // namespace bateleur

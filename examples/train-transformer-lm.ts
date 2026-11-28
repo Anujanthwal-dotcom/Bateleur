@@ -229,7 +229,7 @@ def forward(self, logits):
   }
 
   // Checkpoint save / load verification
-  const tmpDir = mkdtempSync(join(tmpdir(), 'torchjs-transformer-'));
+  const tmpDir = mkdtempSync(join(tmpdir(), 'bateleur-transformer-'));
   try {
     const ckptPath = join(tmpDir, 'transformer-lm.pt');
     torch.save(model.stateDict(), ckptPath);

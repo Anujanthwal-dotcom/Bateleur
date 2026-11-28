@@ -5,7 +5,7 @@
 #include <optional>
 #include <vector>
 
-namespace torchjs {
+namespace bateleur {
 
 namespace F = torch::nn::functional;
 
@@ -1052,4 +1052,4 @@ void RegisterOps(Napi::Env env, Napi::Object exports) {
   reg("cudaDeviceCount", CudaDeviceCount);
 }
 
-}  // namespace torchjs
+}  // namespace bateleur

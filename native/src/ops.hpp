@@ -2,8 +2,8 @@
 
 #include <napi.h>
 
-namespace torchjs {
+namespace bateleur {
 
 void RegisterOps(Napi::Env env, Napi::Object exports);
 
-}  // namespace torchjs
+}  // namespace bateleur

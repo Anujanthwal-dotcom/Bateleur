@@ -5,7 +5,7 @@
 #include <optional>
 #include <vector>
 
-namespace torchjs {
+namespace bateleur {
 
 namespace {
 
@@ -486,4 +486,4 @@ void RegisterOpsMathExtra(Napi::Env env, Napi::Object exports) {
   reg("fftIrfft2", FftIrfft2);
 }
 
-}  // namespace torchjs
+}  // namespace bateleur

@@ -5,7 +5,7 @@
 #include <optional>
 #include <vector>
 
-namespace torchjs {
+namespace bateleur {
 
 namespace {
 
@@ -351,4 +351,4 @@ void RegisterOpsNNExtra(Napi::Env env, Napi::Object exports) {
   reg("gruCell", GruCell);
 }
 
-}  // namespace torchjs
+}  // namespace bateleur

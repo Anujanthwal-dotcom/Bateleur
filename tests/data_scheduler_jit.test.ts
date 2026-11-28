@@ -68,7 +68,7 @@ def forward(self, x):
     const y = mod(x) as Tensor;
     expect(y.toArray()).toEqual([3, 5, 7]);
 
-    const dir = mkdtempSync(join(tmpdir(), 'torchjs-jit-'));
+    const dir = mkdtempSync(join(tmpdir(), 'bateleur-jit-'));
     try {
       const jitPath = join(dir, 'script.pt');
       mod.save(jitPath);
