@@ -55,11 +55,11 @@
   "author": "Anuj Anthwal",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Anujanthwal-dotcom/TorchJS.git"
+    "url": "git+https://github.com/Anujanthwal-dotcom/Bateleur.git"
   },
-  "homepage": "https://github.com/Anujanthwal-dotcom/TorchJS#readme",
+  "homepage": "https://github.com/Anujanthwal-dotcom/Bateleur#readme",
   "bugs": {
-    "url": "https://github.com/Anujanthwal-dotcom/TorchJS/issues"
+    "url": "https://github.com/Anujanthwal-dotcom/Bateleur/issues"
   },
   "publishConfig": {
     "access": "public"

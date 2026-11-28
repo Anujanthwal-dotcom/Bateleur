@@ -1,4 +1,4 @@
-# Bateleur (TorchJS)
+# Bateleur
 
 PyTorch alternative for Node.js & TypeScript (`bateleur` on npm, named after the snake-eating eagle), backed directly by **LibTorch 2.5.1** via native C++ **N-API (`node-addon-api`)** bindings.
 
