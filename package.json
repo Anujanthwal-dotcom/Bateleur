@@ -49,7 +49,20 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "example": "tsx examples/train-mlp.ts",
-    "example:transformer": "tsx examples/train-transformer-lm.ts"
+    "example:transformer": "tsx examples/train-transformer-lm.ts",
+    "prepublishOnly": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run build:ts && pnpm test"
+  },
+  "author": "Anuj Anthwal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<YOUR_GITHUB_USERNAME>/node-torch.git"
+  },
+  "homepage": "https://github.com/<YOUR_GITHUB_USERNAME>/node-torch#readme",
+  "bugs": {
+    "url": "https://github.com/<YOUR_GITHUB_USERNAME>/node-torch/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "pytorch",
