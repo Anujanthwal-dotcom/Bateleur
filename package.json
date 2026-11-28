@@ -1,5 +1,5 @@
 {
-  "name": "torchjs",
+  "name": "bateleur",
   "version": "0.1.0",
   "description": "PyTorch alternative for Node.js powered by LibTorch via N-API",
   "type": "module",

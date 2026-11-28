@@ -1,15 +1,21 @@
-# TorchJS
+# Bateleur (TorchJS)
 
-PyTorch alternative for Node.js & TypeScript, backed directly by **LibTorch 2.5.1** via native C++ **N-API (`node-addon-api`)** bindings.
+PyTorch alternative for Node.js & TypeScript (`bateleur` on npm, named after the snake-eating eagle), backed directly by **LibTorch 2.5.1** via native C++ **N-API (`node-addon-api`)** bindings.
+
+## Install
+
+```bash
+pnpm add bateleur
+```
 
 ## Features
 
 - **Tensors & Math**: `tensor`, `zeros`, `ones`, `randn`, `arange`, `linspace`, `eye`, `cat`, `stack`, `where`, broadcasting, `matmul`/`mm`/`bmm`/`dot`, reductions, trig/math ops, multi-axis `.index()` / `.indexPut_()`, `TypedArray` and nested array interop.
 - **Autograd**: `requiresGrad`, `.backward()`, `.grad`, `.detach()`, `.retainGrad()`, `torch.noGrad(...)`, `torch.enableGrad(...)`, and `torch.tidy(...)` scope cleanup.
-- **Neural Networks (`torch.nn` / `torchjs/nn`)**: Callable `Module` (`model(x)` & `model.forward(x)`), `Parameter`, `Sequential`, `ModuleList`, `Linear`, `Conv1d`/`Conv2d`/`Conv3d`, `MaxPool1d`/`2d`, `AvgPool1d`/`2d`, `AdaptiveAvgPool2d`, `AdaptiveMaxPool2d`, `Flatten`, `BatchNorm1d`/`2d`, `GroupNorm`, `RMSNorm`, `LayerNorm`, `Dropout`, `Embedding`, `LSTM`/`GRU`/`LSTMCell`/`GRUCell`, `MultiheadAttention`, `TransformerEncoderLayer`, `TransformerEncoder`, activations, losses (`MSELoss`, `CrossEntropyLoss`, `NLLLoss`, `BCEWithLogitsLoss`), `nn.init`, `nn.functional`, and `nn.utils` (`clipGradNorm_`, `clipGradValue_`).
-- **Optimizers & LR Schedulers (`torch.optim` / `torchjs/optim`)**: `SGD`, `Adam`, `AdamW`, `StepLR`, `MultiStepLR`, `ExponentialLR`, `CosineAnnealingLR`, `LinearLR`, `OneCycleLR`, and `ReduceLROnPlateau`.
+- **Neural Networks (`torch.nn` / `bateleur/nn`)**: Callable `Module` (`model(x)` & `model.forward(x)`), `Parameter`, `Sequential`, `ModuleList`, `Linear`, `Conv1d`/`Conv2d`/`Conv3d`, `MaxPool1d`/`2d`, `AvgPool1d`/`2d`, `AdaptiveAvgPool2d`, `AdaptiveMaxPool2d`, `Flatten`, `BatchNorm1d`/`2d`, `GroupNorm`, `RMSNorm`, `LayerNorm`, `Dropout`, `Embedding`, `LSTM`/`GRU`/`LSTMCell`/`GRUCell`, `MultiheadAttention`, `TransformerEncoderLayer`, `TransformerEncoder`, activations, losses (`MSELoss`, `CrossEntropyLoss`, `NLLLoss`, `BCEWithLogitsLoss`), `nn.init`, `nn.functional`, and `nn.utils` (`clipGradNorm_`, `clipGradValue_`).
+- **Optimizers & LR Schedulers (`torch.optim` / `bateleur/optim`)**: `SGD`, `Adam`, `AdamW`, `StepLR`, `MultiStepLR`, `ExponentialLR`, `CosineAnnealingLR`, `LinearLR`, `OneCycleLR`, and `ReduceLROnPlateau`.
 - **Linear Algebra & FFT**: `torch.linalg` (`svd`, `qr`, `eigh`, `cholesky`, `inv`, `pinv`, `solve`, `det`, `slogdet`, `norm`, `matrixRank`) and `torch.fft` (`fft`, `ifft`, `rfft`, `irfft`, `fft2`, `ifft2`, `rfft2`, `irfft2`) with `complex64`/`complex128`.
-- **Data Utilities (`torch.utils.data` / `torchjs/utils/data`)**: `Dataset`, `TensorDataset`, `Subset`, `randomSplit`, `DataLoader` (sync & async iteration).
+- **Data Utilities (`torch.utils.data` / `bateleur/utils/data`)**: `Dataset`, `TensorDataset`, `Subset`, `randomSplit`, `DataLoader` (sync & async iteration).
 - **Serialization & TorchScript JIT**: `torch.save` / `torch.load` (LibTorch pickle `.pt` format) and `torch.jit.load` / `torch.jit.script` (`ScriptModule`).
 
 ---
@@ -51,8 +57,8 @@ pnpm run build
 ## Quickstart
 
 ```ts
-import torch, { nn, optim, Tensor } from 'torchjs';
-import { DataLoader, TensorDataset } from 'torchjs/utils/data';
+import torch, { nn, optim, Tensor } from 'bateleur';
+import { DataLoader, TensorDataset } from 'bateleur/utils/data';
 
 class MLP extends nn.Module {
   net: nn.Sequential;
