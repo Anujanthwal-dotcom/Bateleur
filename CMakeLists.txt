@@ -80,3 +80,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 if(CMAKE_JS_LIB)
   target_link_libraries(${PROJECT_NAME} PRIVATE "${CMAKE_JS_LIB}")
 endif()
+if(APPLE)
+  target_link_options(${PROJECT_NAME} PRIVATE -Wl,-undefined,dynamic_lookup)
+endif()
