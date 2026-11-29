@@ -119,8 +119,11 @@ console.log(torch.noGrad(() => model(x).argmax(1).toArray())); // [0, 1, 1, 0]
 
 ```bash
 pnpm install
-pnpm run setup:libtorch # Downloads LibTorch 2.5.1 (or reuses LIBTORCH_PATH / Python torch)
-pnpm run build          # Builds native C++ addon + ESM/CJS/DTS bundles
+pnpm run setup:libtorch           # Downloads LibTorch 2.5.1 (or reuses LIBTORCH_PATH / Python torch)
+pnpm run build                    # Builds native C++ addon + ESM/CJS/DTS bundles
+pnpm run build:native             # Builds only the native C++ addon (auto-clears stale CMake caches)
+pnpm run build:native -- --clean  # Forces a clean native rebuild from scratch
+pnpm run build:ts                 # Builds only the ESM/CJS/DTS TypeScript bundles
 ```
 
 ### CUDA / Custom LibTorch

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,9 @@ if (!libtorchPath) {
 }
 
 const isDebug = process.argv.includes('--debug');
+const isClean = process.argv.includes('--clean');
 const buildType = isDebug ? 'Debug' : 'Release';
+const buildDir = join(ROOT, 'build', buildType);
 const localNodeInclude = resolve(dirname(process.execPath), '..', 'include', 'node');
 
 function hasCommand(cmd) {
@@ -29,14 +31,43 @@ function hasCommand(cmd) {
   }
 }
 
+function readCacheVar(cacheContent, key) {
+  const match = cacheContent.match(new RegExp(`^${key}:[^=]*=(.+)$`, 'm'));
+  return match ? resolve(match[1].trim()) : null;
+}
+
+function prepareBuildDir(targetBuildDir, expectedSourceDir, forceClean) {
+  if (forceClean && existsSync(targetBuildDir)) {
+    console.log(`[bateleur] Cleaning build directory: ${targetBuildDir}`);
+    rmSync(targetBuildDir, { recursive: true, force: true });
+    return;
+  }
+
+  const cacheFile = join(targetBuildDir, 'CMakeCache.txt');
+  if (!existsSync(cacheFile)) return;
+
+  const cacheContent = readFileSync(cacheFile, 'utf8');
+  const cachedSource = readCacheVar(cacheContent, 'CMAKE_HOME_DIRECTORY');
+  const cachedBuild = readCacheVar(cacheContent, 'CMAKE_CACHEFILE_DIR');
+  const sourceMismatch = cachedSource && cachedSource !== resolve(expectedSourceDir);
+  const buildMismatch = cachedBuild && cachedBuild !== resolve(targetBuildDir);
+
+  if (sourceMismatch || buildMismatch) {
+    console.log(
+      `[bateleur] Stale CMake cache detected (cached source: ${cachedSource || 'unknown'}). Cleaning ${targetBuildDir} ...`
+    );
+    rmSync(targetBuildDir, { recursive: true, force: true });
+  }
+}
+
 console.log(`[bateleur] Building native addon against LibTorch: ${libtorchPath}`);
+prepareBuildDir(buildDir, ROOT, isClean);
 
 if (
   process.platform !== 'win32' &&
   existsSync(join(localNodeInclude, 'node_api.h')) &&
   hasCommand('cmake')
 ) {
-  const buildDir = join(ROOT, 'build', buildType);
   mkdirSync(buildDir, { recursive: true });
 
   const configureArgs = [
